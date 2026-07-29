@@ -1,0 +1,904 @@
+<!-- ============================================================================
+ CG + PIA SALES-BLOCKER QUANTIFICATION - PRESALES LEADERSHIP READOUT
+ Measurement window Jun 29 - Jul 29, 2026 (30-day Zendesk retention window, PHT)
+ Phillip Tagarda, Presales Enablement Manager
+ Built on CANONICAL_PROGRESS_UPDATE_SPEC.md - shell copied, data replaced.
+ Palette: Obsidian (#050505) + Royal Blue (#4169E1) -> Cyan (#00FFFF)
+ CONFIRMATION: NO SVG. NO Mermaid. NO browser storage APIs.
+============================================================================= -->
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberGhost + PIA Sales Blockers, Quantified &middot; Jul 29, 2026</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#050505; --panel:#0A0A0A; --panel2:#101013; --line:#18181B; --line2:#27272A;
+    --ink:#F8FAFC; --ink2:#D4D4D8; --ink3:#8A8A93;
+    --blue:#4169E1; --cyan:#00FFFF; --emerald:#10B981; --amber:#F59E0B; --red:#EF4444;
+  }
+  *{box-sizing:border-box}
+  body{font-family:'Urbanist',sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:1.25rem}
+  .panel-2{background:var(--panel2);border:1px solid var(--line);border-radius:1rem}
+  .grad{background:linear-gradient(100deg,var(--blue),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .grad-warm{background:linear-gradient(100deg,#F59E0B,#FBBF24);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .hair{height:1px;background:linear-gradient(90deg,transparent,var(--line2),transparent)}
+
+  /* ---- reveal ---- */
+  .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+  .rv.in{opacity:1;transform:none}
+
+  /* ---- nav ---- */
+  .nav-link{position:relative;padding-bottom:4px;color:var(--ink3);font-weight:700;font-size:.8rem;letter-spacing:.02em;white-space:nowrap;transition:color .25s}
+  .nav-link:hover{color:var(--cyan)}
+  .nav-link.active{color:var(--cyan)}
+  .nav-link.active::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,var(--blue),var(--cyan))}
+
+  /* ---- gauge ---- */
+  .gauge-wrap{position:relative;width:100%;max-width:460px;margin:0 auto}
+  .gauge-canvas{position:relative;height:250px}
+  .gauge-center{position:absolute;left:0;right:0;bottom:6px;text-align:center;pointer-events:none}
+
+  /* ---- KPI ---- */
+  .kpi{background:var(--panel2);border:1px solid var(--line);border-radius:1rem;padding:1.35rem 1.25rem;position:relative;overflow:hidden;transition:border-color .3s,transform .3s}
+  .kpi:hover{border-color:var(--line2);transform:translateY(-3px)}
+  .kpi::before{content:'';position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,var(--blue),var(--cyan));opacity:.75}
+  .kpi.warm::before{background:linear-gradient(90deg,#F59E0B,#FBBF24)}
+  .kpi.good::before{background:linear-gradient(90deg,#10B981,#34D399)}
+  .kpi-n{font-size:2.15rem;font-weight:900;line-height:1;letter-spacing:-.02em}
+  .kpi-l{font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.11em;color:var(--ink3);margin-top:.55rem}
+  .kpi-s{font-size:.78rem;color:var(--ink2);margin-top:.4rem}
+
+  /* ---- dumbbell / slope rows ---- */
+  .db-row{display:grid;grid-template-columns:minmax(150px,1.15fr) minmax(180px,2.3fr) 90px;gap:1rem;align-items:center;padding:1rem 0;border-bottom:1px solid var(--line)}
+  .db-row:last-child{border-bottom:0}
+  .db-name{font-weight:700;font-size:.92rem;color:var(--ink)}
+  .db-sub{font-size:.68rem;color:var(--ink3);margin-top:2px}
+  .db-track{position:relative;height:34px}
+  .db-rail{position:absolute;top:15px;left:0;right:0;height:4px;background:var(--line);border-radius:99px}
+  .db-fill{position:absolute;top:15px;height:4px;border-radius:99px}
+  .db-dot{position:absolute;top:8px;width:18px;height:18px;border-radius:99px;margin-left:-9px;border:3px solid var(--bg);box-shadow:0 0 0 1px var(--line2)}
+  .db-dot.now{width:20px;height:20px;top:7px;margin-left:-10px;border-width:3px}
+  .db-tag{position:absolute;top:-4px;font-size:.7rem;font-weight:800;transform:translateX(-50%);white-space:nowrap}
+  .db-tag.below{top:auto;bottom:-6px;color:var(--ink3);font-weight:700}
+  .db-delta{text-align:right;font-weight:900;font-size:.95rem;white-space:nowrap}
+
+  /* ---- bullet bars ---- */
+  .blt{padding:.95rem 0;border-bottom:1px solid var(--line)}
+  .blt:last-child{border-bottom:0}
+  .blt-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.5rem;gap:.75rem}
+  .blt-name{font-weight:800;font-size:.95rem}
+  .blt-val{font-weight:900;font-size:1.05rem;white-space:nowrap}
+  .blt-track{position:relative;height:22px;background:var(--line);border-radius:6px;overflow:hidden}
+  .blt-band{position:absolute;top:0;bottom:0;background:rgba(16,185,129,.14)}
+  .blt-fill{position:absolute;top:5px;bottom:5px;left:0;border-radius:4px}
+  .blt-target{position:absolute;top:-3px;bottom:-3px;width:3px;background:var(--emerald);border-radius:2px}
+  .blt-foot{display:flex;justify-content:space-between;font-size:.7rem;color:var(--ink3);margin-top:.35rem}
+
+  /* ---- milestone rail ---- */
+  .rail{position:relative;padding-left:26px}
+  .rail::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--blue),var(--cyan),rgba(0,255,255,.15))}
+  .rail-item{position:relative;padding:.7rem 0 .7rem 0}
+  .rail-item::before{content:'';position:absolute;left:-24px;top:1.15rem;width:11px;height:11px;border-radius:99px;background:var(--cyan);box-shadow:0 0 0 4px rgba(0,255,255,.12)}
+  .rail-item.dim::before{background:var(--blue);box-shadow:0 0 0 4px rgba(65,105,225,.12)}
+  .rail-d{font-size:.66rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:var(--cyan)}
+  .rail-item.dim .rail-d{color:var(--blue)}
+  .rail-t{font-weight:700;font-size:.95rem;margin-top:.15rem}
+  .rail-s{font-size:.8rem;color:var(--ink3);margin-top:.15rem;line-height:1.5}
+
+  /* ---- finding cards ---- */
+  .find{background:var(--panel2);border:1px solid var(--line);border-radius:1rem;padding:1.6rem;position:relative;overflow:hidden;height:100%}
+  .find::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px}
+  .find.f-key::before{background:linear-gradient(180deg,var(--cyan),var(--blue))}
+  .find.f-watch::before{background:linear-gradient(180deg,#FBBF24,#F59E0B)}
+  .find.f-risk::before{background:linear-gradient(180deg,#F87171,#EF4444)}
+  .find-n{font-size:2.4rem;font-weight:900;line-height:1;color:var(--line2)}
+  .find-h{font-weight:800;font-size:1.08rem;margin:.5rem 0 .6rem;line-height:1.3}
+  .find p{font-size:.88rem;color:var(--ink2);line-height:1.65}
+
+  /* ---- chips / tags ---- */
+  .chip{display:inline-flex;align-items:center;gap:.35rem;font-size:.62rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase;padding:4px 10px;border-radius:99px;white-space:nowrap}
+  .c-win{background:rgba(16,185,129,.13);color:#34D399;border:1px solid rgba(16,185,129,.38)}
+  .c-ship{background:rgba(65,105,225,.15);color:#8AA6FF;border:1px solid rgba(65,105,225,.4)}
+  .c-rev{background:rgba(245,158,11,.13);color:#FBBF24;border:1px solid rgba(245,158,11,.38)}
+  .c-open{background:rgba(138,138,147,.12);color:var(--ink2);border:1px solid rgba(138,138,147,.32)}
+  .tag{font-size:.66rem;color:#6C6C75;font-weight:600;letter-spacing:.01em}
+
+  /* ---- table ---- */
+  table{border-collapse:collapse;width:100%;text-align:left}
+  th{background:#101013;color:var(--ink3);font-weight:800;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;padding:11px 14px;border-bottom:1px solid var(--line2)}
+  td{padding:13px 14px;border-bottom:1px solid var(--line);color:var(--ink2);font-size:.88rem;vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  tr:hover td{background:#0F0F12}
+  td.n,th.n{white-space:nowrap;text-align:right}
+
+  /* ---- fine print ---- */
+  details.fine{margin-top:1.5rem;border:1px solid var(--line);border-radius:.75rem;background:#08080A}
+  details.fine summary{cursor:pointer;padding:.8rem 1.1rem;font-size:.72rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);list-style:none;display:flex;align-items:center;gap:.5rem}
+  details.fine summary::-webkit-details-marker{display:none}
+  details.fine summary::before{content:'+';font-size:1rem;color:var(--cyan);font-weight:900}
+  details.fine[open] summary::before{content:'–'}
+  details.fine summary:hover{color:var(--ink2)}
+  details.fine .fine-body{padding:0 1.1rem 1.1rem;font-size:.79rem;color:#7C7C85;line-height:1.7}
+  details.fine .fine-body strong{color:var(--ink2)}
+
+  /* ---- ask cards ---- */
+  .ask{background:var(--panel2);border:1px solid var(--line);border-radius:1rem;padding:1.5rem;position:relative;transition:border-color .3s,transform .3s;height:100%}
+  .ask:hover{border-color:rgba(0,255,255,.35);transform:translateY(-3px)}
+  .ask-n{position:absolute;top:1.1rem;right:1.3rem;font-size:2.6rem;font-weight:900;color:#141418;line-height:1}
+  .ask-by{display:inline-block;font-size:.62rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);border:1px solid rgba(0,255,255,.3);background:rgba(0,255,255,.06);padding:3px 9px;border-radius:99px;margin-bottom:.7rem}
+  .ask-h{font-weight:800;font-size:1rem;margin-bottom:.5rem;line-height:1.35;padding-right:2.5rem}
+  .ask p{font-size:.85rem;color:var(--ink2);line-height:1.6}
+
+  .chartbox{position:relative;width:100%;height:330px}
+  @media(max-width:900px){
+    .db-row{grid-template-columns:1fr;gap:.45rem}
+    .db-delta{text-align:left}
+    .chartbox{height:290px}
+  }
+  ::-webkit-scrollbar{height:8px;width:8px}
+  ::-webkit-scrollbar-track{background:#0A0A0A}
+  ::-webkit-scrollbar-thumb{background:#27272A;border-radius:99px}
+  .hide-sb::-webkit-scrollbar{display:none}
+  .hide-sb{-ms-overflow-style:none;scrollbar-width:none}
+</style>
+</head>
+<body class="pb-28">
+
+<!-- NAV -->
+<nav class="sticky top-0 z-50 border-b" style="background:rgba(5,5,5,.88);backdrop-filter:blur(14px);border-color:var(--line)">
+  <div class="max-w-[1240px] mx-auto px-6 py-4 flex justify-between items-center gap-6 flex-wrap">
+    <div class="text-xl font-black tracking-tight">KAPE<span style="color:var(--cyan)">.</span>BLOCKERS
+      <span class="hidden sm:inline ml-3 text-[.62rem] font-black tracking-[.14em] uppercase" style="color:var(--ink3)">CG &middot; PIA &middot; Quantified</span>
+    </div>
+    <div class="flex gap-6 overflow-x-auto hide-sb">
+      <a href="#s1" class="nav-link">The Number</a>
+      <a href="#s2" class="nav-link">Recovered Rate</a>
+      <a href="#s3" class="nav-link">The Build</a>
+      <a href="#s4" class="nav-link">The Equations</a>
+      <a href="#s5" class="nav-link">What Moved</a>
+      <a href="#s6" class="nav-link">The Ask</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="max-w-[1240px] mx-auto px-6 pt-16 pb-10">
+  <div class="text-center max-w-4xl mx-auto rv">
+    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[.62rem] font-black tracking-[.16em] uppercase mb-7"
+         style="background:rgba(65,105,225,.1);color:#8AA6FF;border:1px solid rgba(65,105,225,.32)">
+      <span style="width:6px;height:6px;border-radius:99px;background:var(--cyan);display:inline-block"></span>
+      Jun 29 &rarr; Jul 29, 2026 &middot; 30 Days &middot; 37,557 Tickets
+    </div>
+    <h1 class="text-[2.9rem] md:text-[4.6rem] font-black leading-[1.02] tracking-[-.03em] mb-6">
+      Two of these five issues<br>are not sales problems.<br>They are <span class="grad">plumbing</span>.
+    </h1>
+    <p class="text-lg md:text-xl leading-relaxed" style="color:var(--ink2)">
+      Just over half of CyberGhost&rsquo;s remaining distance to the 40&#37; target is a payment rail failing on customers who already said yes. Private Internet Access sees 411 tickets a month that mention an upgrade &mdash; and has nowhere to record a single one.
+    </p>
+    <p class="text-sm mt-6" style="color:var(--ink3)">
+      Phillip Tagarda &middot; Presales Enablement Manager &middot; every count measured from ticket data, not estimated
+    </p>
+  </div>
+</header>
+
+<main class="max-w-[1240px] mx-auto px-6 space-y-6">
+
+<!-- ═══════════ 1 · THE NUMBER ═══════════ -->
+<section id="s1" class="panel p-7 md:p-11 rv">
+  <div class="mb-7">
+    <div class="text-[.66rem] font-black tracking-[.15em] uppercase mb-2" style="color:var(--cyan)">01 &middot; The Number</div>
+    <h2 class="text-3xl md:text-4xl font-black tracking-[-.02em] leading-[1.1] mb-4">Five leaks priced &mdash; three on validated rates. Two have no usable figure.</h2>
+    <p class="text-base leading-relaxed max-w-3xl" style="color:var(--ink2)">Every figure here is a count pulled from ticket data, multiplied by a price. Three of those prices come from a validated month. Two rest on a single observation &mdash; the &#36;79 upgrade and a &#36;90 dedicated IP borrowed from another brand &mdash; and are named as such wherever they appear. Weighted by money rather than by lane, those two carry <strong style="color:var(--ink)">&#36;4,788 of the &#36;9,223, or 51.9&#37;</strong>. The gauge counts lanes; this sentence counts dollars, and the dollar figure is the harder one. Where no price exists at all, the lane is left empty rather than filled in.</p>
+  </div>
+
+  <div class="grid lg:grid-cols-[minmax(0,460px)_1fr] gap-10 lg:gap-14 items-center">
+    <div>
+      <div class="gauge-wrap">
+        <div class="gauge-canvas"><canvas id="gaugeChart"></canvas></div>
+        <div class="gauge-center">
+          <div class="text-[2.8rem] md:text-[3.3rem] font-black leading-none tracking-[-.03em] grad">71&#37;</div>
+          <div class="text-[.66rem] font-black tracking-[.14em] uppercase mt-2" style="color:var(--ink3)">Of the leaks carry a price</div>
+        </div>
+      </div>
+      <div class="flex justify-center gap-5 mt-5 flex-wrap text-[.7rem] font-bold" style="color:var(--ink3)">
+        <span class="flex items-center gap-2"><span style="width:9px;height:9px;border-radius:2px;background:var(--cyan);display:inline-block"></span>Validated price &middot; 3</span>
+        <span class="flex items-center gap-2"><span style="width:9px;height:9px;border-radius:2px;background:var(--blue);display:inline-block"></span>One observation or borrowed &middot; 2</span>
+        <span class="flex items-center gap-2"><span style="width:9px;height:9px;border-radius:2px;background:#1C1C21;display:inline-block"></span>No usable figure yet &middot; 2</span>
+      </div>
+    </div>
+    <div>
+      <div class="text-[.66rem] font-black tracking-[.15em] uppercase mb-2" style="color:var(--cyan)">What this costs</div>
+      <p class="text-xl md:text-[1.6rem] font-bold leading-[1.45] mb-6">
+        <span class="grad">&#36;9,223 a month goes unrecorded or uncollected</span> on the mid case &mdash; a band of
+        <span style="color:var(--cyan)">&#36;5,500 to &#36;16,543</span>. Annualised, that is
+        <span style="color:var(--cyan)">&#36;66K to &#36;199K</span>.
+      </p>
+      <p class="text-base leading-relaxed mb-7" style="color:var(--ink2)">
+        Seven leaks were tested. Three have both a measured count and a validated price. Two rest on a single observed amount. Two have no usable figure: antivirus is counted but carries no price, and PIA dedicated IP cannot even be counted, because the phrase sits in the chatbot&rsquo;s opening menu. Neither will be invented. <strong style="color:var(--ink)">The two unpriced lanes can only add to this total.</strong> The upgrade lane is the one that could move either way, for the reason set out in section 03.
+      </p>
+      <div class="grid sm:grid-cols-3 gap-3">
+        <div class="panel-2 p-4">
+          <div class="text-[1.55rem] font-black leading-none" style="color:var(--cyan)">37,557</div>
+          <div class="text-[.62rem] font-black tracking-[.1em] uppercase mt-2" style="color:var(--ink3)">Tickets read</div>
+        </div>
+        <div class="panel-2 p-4">
+          <div class="text-[1.55rem] font-black leading-none">1,838</div>
+          <div class="text-[.62rem] font-black tracking-[.1em] uppercase mt-2" style="color:var(--ink3)">Sales tickets, July</div>
+        </div>
+        <div class="panel-2 p-4">
+          <div class="text-[1.55rem] font-black leading-none" style="color:#34D399">3</div>
+          <div class="text-[.62rem] font-black tracking-[.1em] uppercase mt-2" style="color:var(--ink3)">Fixes needing no engineering</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hair my-9"></div>
+
+  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="kpi"><div class="kpi-l">Priced leakage</div><div class="kpi-n grad">&#36;9,223</div><div class="kpi-s">per month &middot; mid case</div></div>
+    <div class="kpi good"><div class="kpi-l">CyberGhost gap that is plumbing</div><div class="kpi-n grad">50.6&#37;</div><div class="kpi-s">2.46 of its 4.86 points &middot; pending base</div></div>
+    <div class="kpi warm"><div class="kpi-l">Upgrade mentions we can record</div><div class="kpi-n grad-warm">0 of 411</div><div class="kpi-s">no tag exists &middot; ~55 are true upgrades</div></div>
+    <div class="kpi warm"><div class="kpi-l">Payment fault open</div><div class="kpi-n grad-warm">46 days</div><div class="kpi-s">23 linked reports in window &middot; no root cause</div></div>
+  </div>
+
+  <details class="fine">
+    <summary>Basis, confidence, and what &ldquo;priced&rdquo; means</summary>
+    <div class="fine-body">
+      <strong>Window.</strong> Jun 29 &ndash; Jul 29, 2026 &mdash; the full 30-day ticket retention window. Nothing older is accessible, so every count is a one-month rate, never a year-to-date total. Labelled PHT (UTC+8); queries ran on UTC boundaries. <span class="tag">[as-of Jul 29, 2026 15:33 PHT &middot; monthly cadence]</span><br><br>
+      <strong>Denominators.</strong> CyberGhost 17,901 tickets; PIA 19,656. A second read of the same window returned 17,899 and 19,655 &mdash; a one-to-two ticket drift because the 30-day boundary rolls forward between calls. Immaterial here, disclosed anyway.<br><br>
+      <strong>Presale denominators.</strong> CyberGhost 885 sales tickets / 311 sales; PIA 953 sales tickets / 402 sales &mdash; July 1&ndash;28, filed basis, from the July 29 reconciliation ledger. <strong>Both brands validate 0&#37; of July sales</strong>, so every conversion figure here sits on a pending base and is labelled as such. 885 + 953 = 1,838. <span class="tag">[high]</span><br><br>
+      <strong>Revenue per sale.</strong> CyberGhost &#36;56.22 (&#36;22,938.24 &divide; 408). PIA &#36;65.76 (&#36;23,674.71 &divide; 360). Both from the May monthly review deck &mdash; the most recent month where count and revenue are validated on the same basis. <span class="tag">[high]</span><br><br>
+      <strong>&ldquo;Priced&rdquo;</strong> means the lane has a measured incidence count <em>and</em> a revenue-per-sale. Three lanes carry a validated-month price; two carry a single observed amount. <strong>By lane that is 71&#37; priced; by money, 51.9&#37; of the total rests on those two single-observation prices</strong> (&#36;4,329 upgrades + &#36;459 dedicated IP = &#36;4,788 of &#36;9,223). Both framings are in this document; the money one is the one to bring to a challenge. The dedicated-IP lane borrows &#36;90 from a PIA ticket, so it needs its own CyberGhost figure before being quoted outside this room. PIA antivirus has a count (394) but no price. PIA dedicated IP has neither &mdash; the phrase appears in the chatbot&rsquo;s opening menu, so a keyword count would measure boilerplate, not demand.<br><br>
+      <strong>Lost is not the same as invisible, and most of this is invisible.</strong> Only the payment rail and the blocked dedicated-IP demand are revenue we never collect: <strong>&#36;1,771 a month, 19.2&#37;</strong>. The other <strong>&#36;7,452, or 80.8&#37;</strong> &mdash; upgrades, bulk and Apple attribution &mdash; is money the business banks but cannot see, cannot credit to an agent, and cannot count toward a conversion rate. That distinction drives the priority order: four fifths of this is a recording problem, and recording problems are cheaper to fix than demand problems.<br><br>
+      <strong>Total arithmetic.</strong> &#36;4,329 + &#36;2,631 + &#36;1,312 + &#36;492 + &#36;459 = &#36;9,223 per month; &times;12 = &#36;110,676. Components are rounded to the dollar first, so the total is the sum of the rounded parts. Floor &#36;5,500 (&#36;66,000/yr), ceiling &#36;16,543 (&#36;198,516/yr).<br><br>
+      <strong>The 40&#37; anchor.</strong> Forty percent is the Break the Ceiling target, originally set against ExpressVPN&rsquo;s baseline and volume. It is used here as a common yardstick, not as a CyberGhost-specific goal &mdash; CyberGhost&rsquo;s own operating range is 26&ndash;38&#37;, which is why 37.60&#37; is described as inside its band rather than as target attainment.<br><br>
+      <strong>Confidence.</strong> Counts &mdash; high, measured. Revenue per sale &mdash; high, validated. Incidence shares drawn from read samples of 10&ndash;15 threads &mdash; <span class="tag">[low]</span>, and shown as bands rather than points everywhere they appear.<br><br>
+      <strong>Structure.</strong> This report uses the locked canonical shell &mdash; palette, type scale, component classes and all six visualization patterns unchanged. It departs from the canonical section list in one way, stated plainly: section 04 carries the equations where the canonical order has <em>What Shipped</em>. The milestone rail and trend line that section would hold both appear in section 05, so no visualization pattern is lost, but the three proof cards of the canonical section 04 are not reproduced. A deliberate substitution for this deliverable, not full spec compliance.<br><br><strong>Annualising assumes July is typical.</strong> July carried the tail of the FIFA promotion, so that assumption deserves one check before anyone banks the yearly figure.
+    </div>
+  </details>
+</section>
+
+<!-- ═══════════ 2 · RECOVERED RATE ═══════════ -->
+<section id="s2" class="panel p-7 md:p-11 rv">
+  <div class="mb-7">
+    <div class="text-[.66rem] font-black tracking-[.15em] uppercase mb-2" style="color:var(--cyan)">02 &middot; Recovered Rate</div>
+    <h2 class="text-3xl md:text-4xl font-black tracking-[-.02em] leading-[1.1] mb-4">CyberGhost is not 4.9 points from target. It is 2.4.</h2>
+    <p class="text-base leading-relaxed max-w-3xl" style="color:var(--ink2)">The team&rsquo;s selling is already better than the scoreboard says. Remove only the payment failures where the customer had agreed to buy, and the reported rate moves without anyone changing a word of their pitch.</p>
+  </div>
+
+  <div class="db-row">
+    <div><div class="db-name">CyberGhost conversion</div><div class="db-sub">July, filed basis &middot; scale 0&ndash;50&#37;</div></div>
+    <div class="db-track">
+      <div class="db-rail"></div>
+      <div class="db-fill" style="left:70.28%;width:4.92%;background:linear-gradient(90deg,#3A3A42,var(--cyan))"></div>
+      <div class="db-dot" style="left:70.28%;background:#3A3A42"></div>
+      <div class="db-dot now" style="left:75.20%;background:var(--cyan)"></div>
+      <div class="db-tag" style="left:75.20%;color:var(--cyan)">37.60&#37;</div>
+      <div class="db-tag below" style="left:70.28%">35.14&#37;</div>
+    </div>
+    <div class="db-delta" style="color:var(--cyan)">+2.46pt</div>
+  </div>
+  <div class="db-row">
+    <div><div class="db-name">CyberGhost sales</div><div class="db-sub">Same 885 sales tickets &middot; scale 0&ndash;400 units</div></div>
+    <div class="db-track">
+      <div class="db-rail"></div>
+      <div class="db-fill" style="left:77.75%;width:5.45%;background:linear-gradient(90deg,#3A3A42,var(--cyan))"></div>
+      <div class="db-dot" style="left:77.75%;background:#3A3A42"></div>
+      <div class="db-dot now" style="left:83.20%;background:var(--cyan)"></div>
+      <div class="db-tag" style="left:83.20%;color:var(--cyan)">332.8</div>
+      <div class="db-tag below" style="left:77.75%">311</div>
+    </div>
+    <div class="db-delta" style="color:var(--cyan)">+21.8</div>
+  </div>
+  <div class="db-row">
+    <div><div class="db-name">Distance to the 40&#37; target</div><div class="db-sub">Left is better on this row &middot; scale 0&ndash;6pt</div></div>
+    <div class="db-track">
+      <div class="db-rail"></div>
+      <div class="db-fill" style="left:40.00%;width:41.00%;background:linear-gradient(90deg,var(--emerald),#3A3A42)"></div>
+      <div class="db-dot" style="left:81.00%;background:#3A3A42"></div>
+      <div class="db-dot now" style="left:40.00%;background:var(--emerald)"></div>
+      <div class="db-tag" style="left:40.00%;color:#34D399">2.40pt</div>
+      <div class="db-tag below" style="left:81.00%">4.86pt</div>
+    </div>
+    <div class="db-delta" style="color:#34D399">&minus;2.46pt</div>
+  </div>
+
+  <div class="flex flex-wrap gap-3 mt-8">
+    <span class="chip c-win">50.6&#37; of the gap is a payment rail</span>
+    <span class="chip c-ship">No change to agent behaviour needed</span>
+    <span class="chip c-rev">Mid case &middot; band 1.11&ndash;4.43pt</span>
+    <span class="chip c-open">PIA equivalent withheld on purpose</span>
+  </div>
+
+  <details class="fine">
+    <summary>How the recovered rate is built, and why PIA&rsquo;s is not shown</summary>
+    <div class="fine-body">
+      <strong>The arithmetic, on aligned windows.</strong> 70 tickets sit in CyberGhost&rsquo;s signup-and-order payment-issues category over the 30-day window. The 885 sales tickets are a 28-day figure (Jul 1&ndash;28), so the payment count is pro-rated to the same 28 days before dividing: 70 &times; (28 &divide; 30) = 65.3. A 12-thread read found 4 were prospects with no active subscription trying to buy and failing, so 65.3 &times; (4 &divide; 12) = 21.8 sales. (311 + 21.8) &divide; 885 = 37.60&#37;, against a reported 311 &divide; 885 = 35.14&#37;. The 2.46-point delta is 50.6&#37; of the 4.86 points between 35.14&#37; and 40&#37; (2.4608 &divide; 4.8588 on unrounded inputs = 50.65&#37;).<br><br>
+      <strong>Why the pro-rating matters.</strong> An earlier cut divided the full 30-day payment count by the 28-day sales-ticket base and read 37.78&#37; / 2.64 points. That mixed two windows, which the spec forbids, and it flattered the result. The aligned figure is lower and it is the one quoted everywhere here. The dollar lanes in section 03 are unaffected &mdash; a 30-day count <em>is</em> a monthly rate, which is the basis those figures are stated on.<br><br>
+      <strong>The band.</strong> On a 12-thread sample the honest range for the prospect share is 15&ndash;60&#37;, giving 9.8&ndash;39.2 recovered sales on the aligned 28-day count, or 1.11&ndash;4.43 points. On the wider agent-acknowledged basis of 94 tickets the top of the range reaches 52.6 sales. The mid case deliberately uses the narrow basis and the sample midpoint &mdash; the most conservative defensible figure. <span class="tag">[low confidence on the share &middot; high on the counts]</span><br><br>
+      <strong>Assumption stated plainly.</strong> This treats every blocked prospect as permanently lost. The share who return and succeed on a later attempt is <span class="tag">[NEEDS DATA]</span> &mdash; it needs a billing-system query, not a ticket query. At 30&#37; recovery the recovered rate is 36.87&#37; rather than 37.60&#37;. Either way it is above 35.14&#37;.<br><br>
+      <strong>Validation state, stated once and applied evenly.</strong> <strong style="color:var(--ink)">Both brands validate 0&#37; of their July sales.</strong> CyberGhost&rsquo;s 311 and PIA&rsquo;s 402 are equally pending, both are labelled that way wherever they appear, nothing here is called validated, and none of it should be read as booked.<br><br>
+      <strong>So why is CyberGhost&rsquo;s recovered rate shown and PIA&rsquo;s withheld?</strong> Not validation &mdash; that is identical. The difference is the sanity band. CyberGhost&rsquo;s 35.14&#37; sits inside the 26&ndash;38&#37; range the brand normally runs, so a 2.46-point adjustment lands at 37.60&#37;, still inside it. PIA&rsquo;s 42.18&#37; already sits <em>above</em> its 30&ndash;40&#37; band before any adjustment; adding an estimated 5.4 points &mdash; 54.8 untagged episodes pro-rated to 28 days is 51.1, and 51.1 &divide; 953 = 5.37 points &mdash; would put it near 47.6&#37;, which is not defensible on a pending base and is not going on a slide. PIA&rsquo;s leak is quantified in dollars in section 03 instead, where the band question does not arise.<br><br>
+      <strong>The honest caveat, which binds CyberGhost too.</strong> The rule against publishing a conversion rate whose sales are mostly unvalidated applies to both brands. The recovered 37.60&#37; is therefore <em>directional</em> &mdash; good for sizing the payment defect, not for booking revenue. If the queue clears differently than expected, the 35.14&#37; and the 37.60&#37; move together; the 2.46-point distance between them is the part that holds.<br><br>
+      <strong>Like-for-like check.</strong> Both ends of every row use the same 885 sales tickets, the same July filed basis, the same 28-day window and the same numerator definition. Only the sales count changes.
+    </div>
+  </details>
+</section>
+
+<!-- ═══════════ 3 · THE BUILD ═══════════ -->
+<section id="s3" class="panel p-7 md:p-11 rv">
+  <div class="mb-7">
+    <div class="text-[.66rem] font-black tracking-[.15em] uppercase mb-2" style="color:var(--cyan)">03 &middot; The Build</div>
+    <h2 class="text-3xl md:text-4xl font-black tracking-[-.02em] leading-[1.1] mb-4">Where the money actually goes.</h2>
+    <p class="text-base leading-relaxed max-w-3xl" style="color:var(--ink2)">Largest leak first. Private Internet Access is three quarters of the priced total &mdash; and it is entirely a recording problem, not a selling one.</p>
+  </div>
+
+  <div class="chartbox"><canvas id="waterfallChart"></canvas></div>
+  <div class="text-[.68rem] mt-3 pt-3" style="color:#6C6C75;border-top:1px solid var(--line)">Bars read left to right as a running total. The last bar is the ceiling case drawn from zero for comparison, not stacked on the others. Hover any bar for its formula.</div>
+
+  <div class="grid lg:grid-cols-2 gap-10 mt-10">
+    <div>
+      <div class="text-[.66rem] font-black tracking-[.13em] uppercase mb-4" style="color:var(--ink3)">Against the 40&#37; target</div>
+      <div class="blt">
+        <div class="blt-head"><div class="blt-name">Private Internet Access</div><div class="blt-val" style="color:var(--cyan)">42.18&#37;</div></div>
+        <div class="blt-track">
+          <div class="blt-band" style="left:66.67%;right:16.67%"></div>
+          <div class="blt-fill" style="width:70.30%;background:linear-gradient(90deg,var(--blue),var(--cyan))"></div>
+          <div class="blt-target" style="left:66.67%"></div>
+        </div>
+        <div class="blt-foot"><span>402 of 953 sales tickets</span><span>pending validation &middot; above the 30&ndash;40&#37; sanity band</span></div>
+      </div>
+      <div class="blt">
+        <div class="blt-head"><div class="blt-name">CyberGhost, as reported</div><div class="blt-val">35.14&#37;</div></div>
+        <div class="blt-track">
+          <div class="blt-band" style="left:66.67%;right:16.67%"></div>
+          <div class="blt-fill" style="width:58.57%;background:linear-gradient(90deg,rgba(65,105,225,.55),var(--blue))"></div>
+          <div class="blt-target" style="left:66.67%"></div>
+        </div>
+        <div class="blt-foot"><span>311 of 885 sales tickets &middot; pending validation</span><span>4.9 points to go</span></div>
+      </div>
+      <div class="blt">
+        <div class="blt-head"><div class="blt-name">CyberGhost, payment rail fixed</div><div class="blt-val" style="color:#34D399">37.60&#37;</div></div>
+        <div class="blt-track">
+          <div class="blt-band" style="left:66.67%;right:16.67%"></div>
+          <div class="blt-fill" style="width:62.67%;background:linear-gradient(90deg,rgba(16,185,129,.45),var(--emerald))"></div>
+          <div class="blt-target" style="left:66.67%"></div>
+        </div>
+        <div class="blt-foot"><span>332.8 of the same 885 sales tickets &middot; pending validation</span><span>2.4 points to go</span></div>
+      </div>
+      <div class="text-[.68rem] mt-3 pt-3" style="color:#6C6C75;border-top:1px solid var(--line)">Scale 0&ndash;60&#37;. The green rule marks the 40&#37; target at 66.67&#37; of the track; the shaded band is 40&ndash;50&#37;.</div>
+    </div>
+    <div>
+      <div class="text-[.66rem] font-black tracking-[.13em] uppercase mb-4" style="color:var(--ink3)">Can we even record it?</div>
+      <div class="blt">
+        <div class="blt-head"><div class="blt-name">PIA upgrade mentions</div><div class="blt-val" style="color:var(--amber)">0.00&#37;</div></div>
+        <div class="blt-track">
+          <div class="blt-band" style="left:90%;right:0%"></div>
+          <div class="blt-fill" style="width:0.00%;background:var(--amber)"></div>
+          <div class="blt-target" style="left:100%"></div>
+        </div>
+        <div class="blt-foot"><span>0 of 411 mentions &middot; ~55 are true upgrades</span><span>no tag exists at all</span></div>
+      </div>
+      <div class="blt">
+        <div class="blt-head"><div class="blt-name">PIA bulk purchases</div><div class="blt-val" style="color:var(--amber)">2.44&#37;</div></div>
+        <div class="blt-track">
+          <div class="blt-band" style="left:90%;right:0%"></div>
+          <div class="blt-fill" style="width:2.44%;background:var(--amber)"></div>
+          <div class="blt-target" style="left:100%"></div>
+        </div>
+        <div class="blt-foot"><span>1 of 41 mentions</span><span>category exists, effectively unused</span></div>
+      </div>
+      <div class="blt">
+        <div class="blt-head"><div class="blt-name">PIA antivirus</div><div class="blt-val" style="color:var(--amber)">0.00&#37;</div></div>
+        <div class="blt-track">
+          <div class="blt-band" style="left:90%;right:0%"></div>
+          <div class="blt-fill" style="width:0.00%;background:var(--amber)"></div>
+          <div class="blt-target" style="left:100%"></div>
+        </div>
+        <div class="blt-foot"><span>0 of 394 mentions</span><span>no category at all</span></div>
+      </div>
+      <div class="text-[.68rem] mt-3 pt-3" style="color:#6C6C75;border-top:1px solid var(--line)">Scale 0&ndash;100&#37;. The rule marks 100&#37; and the shaded band is 90&ndash;100&#37;, the range where a tagging system could be called healthy. Every sale a customer asks for should have somewhere to be recorded.</div>
+    </div>
+  </div>
+
+  <div class="text-[.66rem] font-black tracking-[.13em] uppercase mb-4 mt-10" style="color:var(--ink3)">The components</div>
+  <div class="panel-2 overflow-x-auto">
+    <table>
+      <thead><tr><th>Leak</th><th>Brand</th><th>Measured count</th><th class="n">Floor</th><th class="n">Mid</th><th class="n">Ceiling</th></tr></thead>
+      <tbody>
+        <tr><td>Upgrades with no tag<div class="tag mt-1">411 &times; (2 of 15) &times; &#36;79</div></td><td>PIA</td><td>411 mentions &rarr; ~55 true</td><td class="n">&#36;1,623</td><td class="n"><strong style="color:var(--ink)">&#36;4,329</strong></td><td class="n">&#36;8,117</td></tr>
+        <tr><td>Bulk purchases unrecorded<div class="tag mt-1">40 &times; &#36;65.76 unrounded = &#36;2,630.52</div></td><td>PIA</td><td>41 mentions, 1 tagged</td><td class="n">&#36;2,631</td><td class="n"><strong style="color:var(--ink)">&#36;2,631</strong></td><td class="n">&#36;2,631</td></tr>
+        <tr><td>Payment rail failures<div class="tag mt-1">70 &times; (4 of 12) &times; &#36;56.22</div></td><td>CyberGhost</td><td>70 categorised &middot; 94+ acknowledged</td><td class="n">&#36;590</td><td class="n"><strong style="color:var(--ink)">&#36;1,312</strong></td><td class="n">&#36;3,171</td></tr>
+        <tr><td>Apple purchase attribution<div class="tag mt-1">50 &times; (7 of 10) &times; 25&#37; &times; &#36;56.22</div></td><td>CyberGhost</td><td>50 Apple Pay &middot; 110 Apple ID</td><td class="n">&#36;197</td><td class="n"><strong style="color:var(--ink)">&#36;492</strong></td><td class="n">&#36;2,165</td></tr>
+        <tr><td>Dedicated IP blocked<div class="tag mt-1">51 &times; (1 of 10) &times; &#36;90 borrowed</div></td><td>CyberGhost</td><td>51 tickets &middot; 1 in 10 blocked</td><td class="n">&#36;459</td><td class="n"><strong style="color:var(--ink)">&#36;459</strong></td><td class="n">&#36;459</td></tr>
+        <tr><td>Antivirus upgrades<div class="tag mt-1">Count measured, price not established</div></td><td>PIA</td><td>394 mentions</td><td class="n" colspan="3" style="color:var(--amber)">Needs a price before it can be quoted</td></tr>
+        <tr><td>Dedicated IP add-on<div class="tag mt-1">Chatbot menu text makes keywords useless</div></td><td>PIA</td><td>Not separable</td><td class="n" colspan="3" style="color:var(--amber)">Needs an order-system query</td></tr>
+        <tr><td>The same table, upgrades at <em>net</em> value<div class="tag mt-1">54.8 &times; &#36;26.33 instead of &times; &#36;79</div></td><td>PIA</td><td>the downside case</td><td class="n" style="color:var(--amber)">&#36;4,418</td><td class="n" style="color:var(--amber)">&#36;6,337</td><td class="n" style="color:var(--amber)">&#36;11,131</td></tr>
+        <tr style="background:rgba(0,255,255,.045)">
+          <td><strong style="color:var(--ink)">Priced total</strong><div class="tag mt-1">per month &middot; see the net-value row above</div></td>
+          <td>&mdash;</td><td>&mdash;</td>
+          <td class="n"><strong style="color:var(--ink)">&#36;5,500</strong></td>
+          <td class="n"><strong style="color:var(--cyan);font-size:1rem">&#36;9,223</strong><div class="tag mt-1">&#36;110,676/yr</div></td>
+          <td class="n"><strong style="color:#8AA6FF">&#36;16,543</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <details class="fine">
+    <summary>Component sourcing, and the double-count I took out</summary>
+    <div class="fine-body">
+      <strong>PIA upgrades.</strong> &ldquo;Upgrade&rdquo; appears in 411 distinct PIA tickets in the window &mdash; a floor, because the search hit its 500-result cap. Of 15 threads read, 2 were clean upgrade shapes. 411 &times; (2 &divide; 15) = 54.8 episodes, each valued at &#36;79 &mdash; the one upgrade in the sample stating both amounts in full (&#36;56.94 one-year moving to a &#36;79 three-year, no refund). Floor and ceiling use 5&#37; and 25&#37; incidence. <span class="tag">[low on the rate &middot; high on the 411]</span><br><br>
+      <strong>PIA bulk.</strong> &ldquo;Bulk&rdquo; appears in 41 tickets; the bulk-purchase category holds 1. Capture 1 &divide; 41 = 2.44&#37;, leaving 40 episodes unrecorded, valued at one seat each on the unrounded rate (&#36;2,630.52 before rounding). That is a deliberate floor &mdash; a bulk purchase is multi-seat by definition. No ceiling estimate exists because seat counts are not in ticket data, which is why the same figure appears in all three columns.<br><br>
+      <strong>The upgrade lane can move down, and it is now priced both ways.</strong> The main row values all 54.8 episodes at the full &#36;79. The net-value rule in section 04 credits only the new money, which in the refund-then-repurchase case is &#36;26.33 &mdash; a third of gross. The row above the total shows the whole table on that pessimistic footing: <strong style="color:var(--ink)">&#36;6,337 a month instead of &#36;9,223</strong>, a band of &#36;4,418 to &#36;11,131. Reality sits between the two, because some episodes take a refund and some do not, and how many is unmeasured. That is the single biggest sensitivity in this report, and exactly why ask 1 asks for the tag &mdash; the tag is what makes it measurable. Either footing still leaves PIA as the largest leak.<br><br>
+      <strong>The double-count I removed.</strong> A separate finding &mdash; agents routing upgrades through a new account plus a merge, across 183 merge tickets &mdash; is a <em>mechanism</em> by which upgrade revenue goes missing, not an extra leak. Adding it would count the same money twice, because the money it describes already sits inside the upgrade line. No figure is attached to it here: sizing it needs the promotional price delta, which ticket data does not carry. It appears in section 05 as a cause, and is excluded from this table.<br><br>
+      <strong>Waterfall running total.</strong> &#36;4,329 &rarr; &#36;6,960 &rarr; &#36;8,272 &rarr; &#36;8,764 &rarr; &#36;9,223.<br><br>
+      <strong>CG May</strong> does not appear in the trend at all now, which sidesteps a live question: the correction to 1,120 sales tickets / 36.43&#37; is <em>staged</em> in the reconciliation ledger and still held for Phillip&rsquo;s ruling, not settled.<br><br><strong>PIA 42.18&#37;</strong> is shown because it is the published filed figure, and it is labelled pending validation because PIA validates 0&#37; of July sales. It is not called validated anywhere in this document.
+    </div>
+  </details>
+</section>
+
+<!-- ═══════════ 4 · THE EQUATIONS ═══════════ -->
+<section id="s4" class="panel p-7 md:p-11 rv">
+  <div class="mb-7">
+    <div class="text-[.66rem] font-black tracking-[.15em] uppercase mb-2" style="color:var(--cyan)">04 &middot; The Equations</div>
+    <h2 class="text-3xl md:text-4xl font-black tracking-[-.02em] leading-[1.1] mb-4">One rule settles all three upgrade arguments.</h2>
+    <p class="text-base leading-relaxed max-w-3xl" style="color:var(--ink2)">Agents tag upgrades inconsistently because nobody has written down the test. Here it is in one line &mdash; and it gives the right answer to every case raised, including the case where the answer is &ldquo;do not tag it&rdquo;.</p>
+  </div>
+
+  <div class="panel-2 p-6 md:p-9">
+    <div class="text-[.62rem] font-black tracking-[.11em] uppercase mb-4" style="color:var(--cyan)">The net-value test</div>
+    <div class="text-[1.7rem] md:text-[2.3rem] font-black leading-tight tracking-[-.02em]">
+      NIV <span style="color:var(--ink3)">=</span> New purchase <span style="color:var(--ink3)">&minus;</span> Refund
+    </div>
+    <p class="text-[.9rem] mt-4" style="color:var(--ink2)">
+      where <strong style="color:var(--ink)">Refund = prior price &times; (time left &divide; total time)</strong>
+    </p>
+    <div class="hair my-7"></div>
+    <div class="grid sm:grid-cols-2 gap-5">
+      <div class="p-5 rounded-xl" style="background:rgba(16,185,129,.07);border:1px solid rgba(16,185,129,.28)">
+        <div class="text-[1.1rem] font-black mb-2" style="color:#34D399">NIV is positive</div>
+        <p class="text-[.88rem] leading-relaxed" style="color:var(--ink2)">Tag it as an upgrade. Credit the agent the NIV &mdash; not the gross purchase.</p>
+      </div>
+      <div class="p-5 rounded-xl" style="background:rgba(239,68,68,.06);border:1px solid rgba(239,68,68,.26)">
+        <div class="text-[1.1rem] font-black mb-2" style="color:#F87171">NIV is zero or negative</div>
+        <p class="text-[.88rem] leading-relaxed" style="color:var(--ink2)">Do not tag. No sales credit. This is the guardrail everyone already agrees on.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-[.66rem] font-black tracking-[.13em] uppercase mb-4 mt-10" style="color:var(--ink3)">Worked against the three cases on the table</div>
+  <div class="panel-2 overflow-x-auto">
+    <table>
+      <thead><tr><th>The case</th><th class="n">New purchase</th><th class="n">Refund</th><th class="n">NIV</th><th>Verdict</th><th>What happens today</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong style="color:var(--ink)">Buys again after using 1 of 3 years</strong><div class="tag mt-1">No refund taken</div></td>
+          <td class="n">&#36;79.00</td><td class="n">&#36;0.00</td>
+          <td class="n"><strong style="color:var(--cyan)">+&#36;79.00</strong></td>
+          <td><span class="chip c-win">Upgrade</span></td>
+          <td style="color:var(--amber)">Untagged &middot; &#36;79.00 invisible</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--ink)">Refunds the 2 unused years, then buys</strong><div class="tag mt-1">Nets positive</div></td>
+          <td class="n">&#36;79.00</td><td class="n">&#36;52.67</td>
+          <td class="n"><strong style="color:var(--cyan)">+&#36;26.33</strong></td>
+          <td><span class="chip c-win">Upgrade</span></td>
+          <td style="color:var(--amber)">Untagged &middot; &#36;26.33 invisible</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--ink)">Refunds more than they spend, or walks</strong><div class="tag mt-1">Nets negative</div></td>
+          <td class="n">&#36;0.00</td><td class="n">&#36;111.93</td>
+          <td class="n"><strong style="color:#F87171">&minus;&#36;111.93</strong></td>
+          <td><span class="chip c-open">Not an upgrade</span></td>
+          <td style="color:#34D399">Handled correctly today</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="text-[.68rem] mt-3 pt-3" style="color:#6C6C75;border-top:1px solid var(--line)">Row 2 is the case that causes the arguments. The gross purchase is &#36;79.00, but only &#36;26.33 of it is new money, so only &#36;26.33 gets credited &mdash; which is what stops the rule being gamed, and why it is safe to hand to the floor. The &#36;52.67 refund is &#36;79.00 &times; (2 &divide; 3). Every <em>input</em> amount comes from a real July ticket &mdash; the &#36;79.00 three-year plan, and the &#36;56.94 plus &#36;54.99 refund pair. The &#36;52.67, the &#36;26.33 and the &#36;111.93 total are derived from those inputs, not read off a ticket.</div>
+
+  <div class="text-[.66rem] font-black tracking-[.13em] uppercase mb-4 mt-10" style="color:var(--ink3)">The four leakage equations</div>
+  <div class="grid md:grid-cols-2 gap-5">
+    <div class="panel-2 p-6">
+      <div class="text-[.62rem] font-black tracking-[.11em] uppercase mb-3" style="color:var(--ink3)">Payment rail &middot; lost willing buyers</div>
+      <div class="text-[1.05rem] md:text-[1.15rem] font-black leading-[1.5] mb-4" style="color:var(--ink)">Lost = tickets &times; prospect share &times; (1 &minus; recovery)</div>
+      <p class="text-[.85rem] leading-relaxed" style="color:var(--ink2)">70 &times; (4 of 12) &times; 1 = <strong style="color:var(--ink)">23.3 sales</strong> a month &rarr; &#36;1,312<br><span class="tag">23.3 is the 30-day monthly count &middot; recovery held at zero, the conservative end</span></p>
+    </div>
+    <div class="panel-2 p-6">
+      <div class="text-[.62rem] font-black tracking-[.11em] uppercase mb-3" style="color:var(--ink3)">Conversion drag &middot; what the rail hides</div>
+      <div class="text-[1.05rem] md:text-[1.15rem] font-black leading-[1.5] mb-4" style="color:var(--ink)">Drag = lost sales &divide; sales tickets &times; 100</div>
+      <p class="text-[.85rem] leading-relaxed" style="color:var(--ink2)">21.8 &divide; 885 &times; 100 = <strong style="color:var(--ink)">2.46 points</strong><br><span class="tag">21.8 is that same count aligned to the 28-day base &middot; 50.6&#37; of the 4.86-point gap</span></p>
+    </div>
+    <div class="panel-2 p-6">
+      <div class="text-[.62rem] font-black tracking-[.11em] uppercase mb-3" style="color:var(--ink3)">Apple channel &middot; sale banked, credit lost</div>
+      <div class="text-[1.05rem] md:text-[1.15rem] font-black leading-[1.5] mb-4" style="color:var(--ink)">Unattributed = Apple tickets &times; claim-gap &times; presale share</div>
+      <p class="text-[.85rem] leading-relaxed" style="color:var(--ink2)">50 &times; (7 of 10) &times; 25&#37; = <strong style="color:var(--ink)">8.75 sales</strong> &rarr; &#36;492 a month<br><span class="tag">presale share not yet measurable &mdash; one order field would fix that</span></p>
+    </div>
+    <div class="panel-2 p-6">
+      <div class="text-[.62rem] font-black tracking-[.11em] uppercase mb-3" style="color:var(--ink3)">Invisible upgrades &middot; the portfolio view</div>
+      <div class="text-[1.05rem] md:text-[1.15rem] font-black leading-[1.5] mb-4" style="color:var(--ink)">Invisible = &Sigma; NIV, counting only the positives</div>
+      <p class="text-[.85rem] leading-relaxed" style="color:var(--ink2)">411 &times; (2 of 15) &times; &#36;79 = <strong style="color:var(--ink)">&#36;4,329 a month</strong><br><span class="tag">&#36;51,948 a year on the mid case</span></p>
+    </div>
+  </div>
+
+  <details class="fine">
+    <summary>Every symbol, its source and its confidence</summary>
+    <div class="fine-body">
+      <strong>Tickets = 70</strong> &mdash; CyberGhost tickets in the signup-and-order payment-issues category, Jun 29 &ndash; Jul 29. <span class="tag">[measured &middot; high]</span> A wider basis of 94 tickets exists where an agent fired the macro acknowledging reports from other users; that basis is itself capped at 100 results, so 94 is a floor.<br><br>
+      <strong>Prospect share = 33.3&#37;</strong> &mdash; 4 of 12 threads read were prospects with no active subscription. <span class="tag">[low &middot; n=12]</span> Honest range 15&ndash;60&#37;. The other 8 were renewal payments failing &mdash; real money, but not a presales conversion.<br><br>
+      <strong>Recovery rate</strong> &mdash; <span class="tag">[NEEDS DATA]</span>. Requires matching failed payment attempts to later successful orders in billing. Ticket data cannot answer it. Held at zero throughout, which maximises the stated loss; every non-zero value reduces it.<br><br>
+      <strong>Apple tickets = 50 to 110</strong> &mdash; distinct CyberGhost tickets mentioning Apple Pay (50), Apple ID (110), iCloud (6). Overlapping populations; 50 is the floor basis, 110 the ceiling. A fourth search, &ldquo;activate your subscription&rdquo; (43), was <em>discarded</em> &mdash; every sampled hit was a cancellation-flow bot line with nothing to do with Apple. <span class="tag">[measured &middot; high, with that exclusion applied]</span><br><br>
+      <strong>Claim-gap = 70&#37;</strong> &mdash; 7 of 10 threads read showed a purchase confirmed on Apple&rsquo;s side but invisible in the CyberGhost account until a further customer action. <span class="tag">[low &middot; n=10]</span><br><br>
+      <strong>Presale share</strong> &mdash; <span class="tag">[NEEDS DATA]</span>, the share of Apple purchases that began in a presale conversation. Sensitivity at 10&#37;, 25&#37; and 50&#37; gives &#36;197, &#36;492 and &#36;984 a month on the floor basis; 25&#37; is the mid.<br><br>
+      <strong>The &#36;79 anchor</strong> &mdash; the only sampled thread stating both plan prices and terms in full. Zendesk has no order-value field, so a proper average needs the billing system. <span class="tag">[high as one observation &middot; low as an average]</span><br><br>
+      <strong>Upgrade-shape rate = 13.3&#37;</strong> &mdash; 2 of 15 threads read. <span class="tag">[low]</span> The sample was keyword-drawn rather than random, so it is not a clean population estimate; the 5&#37; and 25&#37; bounds travel with it everywhere.<br><br>
+      <strong>The refund-then-repurchase shape came up 0 times in 15.</strong> That does <em>not</em> make it rare &mdash; the sample was drawn on keywords, not at random. It is an open measurement item, not a resolved zero.
+    </div>
+  </details>
+</section>
+
+<!-- ═══════════ 5 · WHAT MOVED ═══════════ -->
+<section id="s5" class="panel p-7 md:p-11 rv">
+  <div class="mb-7">
+    <div class="text-[.66rem] font-black tracking-[.15em] uppercase mb-2" style="color:var(--cyan)">05 &middot; What Moved</div>
+    <h2 class="text-3xl md:text-4xl font-black tracking-[-.02em] leading-[1.1] mb-4">Four things the data changed on the way in.</h2>
+    <p class="text-base leading-relaxed max-w-3xl" style="color:var(--ink2)">Two of the issues I brought into this analysis did not survive contact with the ticket data. Correcting them surfaced a third thing nobody had flagged, and shrank a fourth to almost nothing. All four are below, and all four make the fix cheaper than the original framing implied.</p>
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-5">
+    <div class="find f-key">
+      <div class="find-n">01</div>
+      <div class="find-h">The 18-month rule is not what blocks dedicated IP</div>
+      <p>Zero CyberGhost tickets in 30 days mention an 18-month minimum. The rule actually stated to customers is about <strong style="color:var(--ink)">where they bought</strong>: &ldquo;Since you subscribed via the App Store, your subscription is not eligible to have a Dedicated IP add-on.&rdquo; Account age never comes up once.</p>
+      <p class="mt-3"><strong style="color:var(--amber)">Caveat carried openly:</strong> the redaction layer rewrites durations in ticket text, so silence is not proof the policy does not exist. One confirmation with CG billing settles it before we quote it either way.</p>
+    </div>
+    <div class="find f-key">
+      <div class="find-n">02</div>
+      <div class="find-h">Which means Apple is one defect, not two</div>
+      <p>The attribution gap and the dedicated-IP block share a root cause &mdash; a purchase made inside Apple&rsquo;s system. <strong style="color:var(--ink)">That collapses two agenda items into one fix with two payoffs</strong>, and it is the cheapest item on the list.</p>
+      <p class="mt-3"><strong style="color:#34D399">Combined priced value &#36;656 to &#36;2,624 a month</strong>, plus whatever the dedicated-IP attach rate proves to be once CyberGhost has its own price for it.</p>
+    </div>
+    <div class="find f-risk">
+      <div class="find-n">03</div>
+      <div class="find-h">Upgrades are routed through a new account and a merge</div>
+      <p>Both clean upgrade cases in the sample show the agent telling the customer to buy a <strong style="color:var(--ink)">new account on a new-customer promotion</strong> and then merge it. The revenue lands on a separate order tagged as a merge or a renewal. The agent who sold it disappears from the record &mdash; and we hand an acquisition discount to an existing customer.</p>
+      <p class="mt-3">183 merge tickets in the window. Deliberately <em>not</em> added to the total: it is the mechanism behind the upgrade leak, not a second leak. Sizing the discount side needs the promo price delta.</p>
+    </div>
+    <div class="find f-watch">
+      <div class="find-n">04</div>
+      <div class="find-h">Dedicated IP is the smallest issue by a wide margin</div>
+      <p>51 tickets &mdash; 0.28&#37; of CyberGhost volume. Of 10 read, <strong style="color:var(--ink)">1 was blocked demand</strong>, 1 was eligible and bought, and 8 were existing customers with activation friction. <strong style="color:var(--ink)">Recommend it comes off the agenda as a standalone item</strong> and rides along with the Apple fix.</p>
+      <p class="mt-3">Priced at &#36;459 a month using a &#36;90 figure borrowed from a PIA ticket. CyberGhost needs its own before this leaves the room.</p>
+    </div>
+  </div>
+
+  <div class="grid lg:grid-cols-2 gap-10 mt-10">
+    <div>
+      <div class="text-[.66rem] font-black tracking-[.13em] uppercase mb-4" style="color:var(--ink3)">CyberGhost conversion &mdash; one basis, five months</div>
+      <div class="chartbox"><canvas id="cgTrendChart"></canvas></div>
+      <div class="text-[.68rem] mt-3 pt-3" style="color:#6C6C75;border-top:1px solid var(--line)">Every point is the Looker basis &mdash; the only basis coherent across the whole run, where sales &divide; volume equals the stated rate. <strong style="color:var(--ink2)">May and June are deliberately empty:</strong> in that window a monthly-deck rate was pasted onto Looker bars, so the published figure was never sales &divide; volume. Note the July point here is 31.22&#37; (138 of 442) on the Looker basis. The 35.14&#37; used everywhere else in this document is the sales-feed filed basis on a wider population (311 of 885). Both are real &mdash; quoted side by side, never substituted. <strong style="color:var(--ink2)">Said plainly: on the Looker basis the distance to 40&#37; is 8.78 points, not 4.86.</strong> This document uses the sales-feed basis because that is what the weekly reporting runs on, and what the 70 payment tickets can be divided into &mdash; not because it is the friendlier one. Anyone challenging the 4.86 should be handed the 8.78 as well.</div>
+    </div>
+    <div>
+      <div class="text-[.66rem] font-black tracking-[.13em] uppercase mb-4" style="color:var(--ink3)">The payment fault, in sequence</div>
+      <div class="rail">
+        <div class="rail-item dim"><div class="rail-d">Jun 13</div><div class="rail-t">Problem ticket opened</div><div class="rail-s">&ldquo;Can&rsquo;t proceed payment through iDeal.&rdquo; Flagged high impact and escalated to engineering.</div></div>
+        <div class="rail-item dim"><div class="rail-d">Jun 29</div><div class="rail-t">Measurement window opens</div><div class="rail-s">Everything countable here starts on this date &mdash; ticket history beyond 30 days is not retained.</div></div>
+        <div class="rail-item"><div class="rail-d">Through July</div><div class="rail-t">Agents acknowledge it to customers 94+ times</div><div class="rail-s">The &ldquo;similar reports from other users&rdquo; macro fired on at least 94 distinct tickets. The count is capped, so it is a floor.</div></div>
+        <div class="rail-item"><div class="rail-d">Jul 29</div><div class="rail-t">46 days open &middot; 23 linked reports in window &middot; no root cause</div><div class="rail-s">23 linked reports fall inside the 30-day window; internal notes put the lifetime figure at 42. The payment provider reports no fault on its side, nobody has isolated a cause, and the ticket sits on hold.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-[.66rem] font-black tracking-[.13em] uppercase mb-4 mt-10" style="color:var(--ink3)">Six open measurement items</div>
+  <div class="panel-2 overflow-x-auto">
+    <table>
+      <thead><tr><th>Still open</th><th>What it unlocks</th><th>Who can close it</th></tr></thead>
+      <tbody>
+        <tr><td>Recovery rate on failed payments</td><td>Turns the payment leak from a range into one number</td><td>Billing &mdash; match failed attempts to later orders</td></tr>
+        <tr><td>Share of Apple purchases starting in presales</td><td>The whole Apple attribution figure</td><td>One channel field on the order record</td></tr>
+        <tr><td>CyberGhost dedicated-IP price and attach rate</td><td>Lets that lane be quoted outside this room</td><td>CG product</td></tr>
+        <tr><td>PIA antivirus price</td><td>394 mentions a month currently worth &ldquo;unknown&rdquo;</td><td>PIA product</td></tr>
+        <tr><td>Whether the 18-month rule exists at all</td><td>Whether we are solving a real constraint</td><td>CG billing &mdash; one answer, five minutes</td></tr>
+        <tr><td>How often refund-then-repurchase happens</td><td>Sizing the second upgrade case</td><td>Billing &mdash; a random sample, not a keyword search</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <details class="fine">
+    <summary>What I could not measure, and why</summary>
+    <div class="fine-body">
+      <strong>Three searches timed out</strong> against the ticket database at every limit tried: &ldquo;App Store&rdquo; and &ldquo;subscription not showing&rdquo; on CyberGhost, and &ldquo;dedicated IP&rdquo; on both brands. The App Store one matters most, because it is the phrase inside the sentence that actually states the dedicated-IP restriction. Reported as unmeasured rather than estimated.<br><br>
+      <strong>PIA dedicated IP is unmeasurable by keyword</strong> for a structural reason: &ldquo;I want to buy a dedicated IP&rdquo; is an option in PIA&rsquo;s chatbot opening menu, so it appears in effectively every chat transcript. Any literal count would be boilerplate, not demand.<br><br>
+      <strong>Two counts are floors, not totals.</strong> &ldquo;Upgrade&rdquo; (411) and &ldquo;antivirus&rdquo; (394) both hit the search tool&rsquo;s 500-result ceiling. The true figures are higher.<br><br>
+      <strong>The category taxonomy is only partly visible.</strong> 19 of 107 PIA category values could be enumerated. &ldquo;No upgrade category exists&rdquo; is proven <em>within</em> subscription management, which returned all four of its values with none remaining &mdash; renewal issues 357, add-ons 230, merges 183, bulk 1. It is not proven across all 107, and that limit is stated rather than glossed.<br><br>
+      <strong>Nothing here is year-to-date.</strong> The 30-day retention window makes every count a one-month rate. Annual figures are monthly &times; 12.<br><br>
+      <strong>Ticket data evidences intent, not outcome.</strong> A conversation about an upgrade is not proof an upgrade completed &mdash; which is exactly why the recommendation is to instrument the order system rather than keep mining transcripts.
+    </div>
+  </details>
+</section>
+
+<!-- ═══════════ 6 · THE ASK ═══════════ -->
+<section id="s6" class="panel p-7 md:p-11 rv" style="border-color:rgba(65,105,225,.28)">
+  <div class="mb-7">
+    <div class="text-[.66rem] font-black tracking-[.15em] uppercase mb-2" style="color:var(--cyan)">06 &middot; The Ask</div>
+    <h2 class="text-3xl md:text-4xl font-black tracking-[-.02em] leading-[1.1] mb-4">Four decisions. The cheapest one is worth the most.</h2>
+    <p class="text-base leading-relaxed max-w-3xl" style="color:var(--ink2)">Ordered by value per unit of effort. The first needs a policy sign-off and no engineering at all.</p>
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-5">
+    <div class="ask">
+      <div class="ask-n">1</div>
+      <div class="ask-by">By Fri Aug 7</div>
+      <div class="ask-h">Approve the net-value rule and give PIA a tag</div>
+      <p>Adopt <strong style="color:var(--ink)">new purchase minus refund</strong> as the written test, and add one tag with three values &mdash; upgrade, bulk, antivirus &mdash; so agents can apply it. <strong style="color:var(--ink)">Cost:</strong> one admin change and one floor briefing. <strong style="color:var(--ink)">Time:</strong> under a week. <strong style="color:var(--ink)">Worth:</strong> &#36;4,329&ndash;&#36;6,960 a month recorded instead of lost. <strong style="color:var(--ink)">Residual risk:</strong> agents over-tag at first &mdash; the zero floor on NIV caps the damage and QA catches drift.</p>
+    </div>
+    <div class="ask">
+      <div class="ask-n">2</div>
+      <div class="ask-by">By Fri Aug 7</div>
+      <div class="ask-h">Retire the new-account-plus-merge workaround</div>
+      <p>Once a tag exists the workaround has no reason to. Replace it with a documented in-place upgrade path so the sale stays on the customer&rsquo;s own record and keeps the agent&rsquo;s name on it. <strong style="color:var(--ink)">Cost:</strong> a macro rewrite and one process note. <strong style="color:var(--ink)">Time:</strong> same week as ask 1. <strong style="color:var(--ink)">Worth:</strong> stops acquisition discounts going to existing customers &mdash; margin, not just attribution. <strong style="color:var(--ink)">Residual risk:</strong> some upgrades genuinely need a new order; the rule allows that, it just has to be tagged.</p>
+    </div>
+    <div class="ask">
+      <div class="ask-n">3</div>
+      <div class="ask-by">By Fri Aug 14</div>
+      <div class="ask-h">Escalate the payment fault, and route around it today</div>
+      <p>The problem ticket has been open 46 days with 23 linked reports inside the window &mdash; 42 across its lifetime &mdash; and no root cause. Two things: push it with a named owner, and meanwhile give agents an approved alternate-payment script so a willing buyer is never left at a dead end. <strong style="color:var(--ink)">Cost:</strong> escalation time; the script is a macro. <strong style="color:var(--ink)">Time:</strong> script this week. <strong style="color:var(--ink)">Worth:</strong> &#36;590&ndash;&#36;3,171 a month and 2.46 points of CyberGhost conversion. <strong style="color:var(--ink)">Residual risk:</strong> the provider reports no fault, so this may not resolve fast &mdash; the script protects the revenue either way.</p>
+    </div>
+    <div class="ask">
+      <div class="ask-n">4</div>
+      <div class="ask-by">By Fri Aug 21</div>
+      <div class="ask-h">Fix Apple once, and instrument it</div>
+      <p>The phrase &ldquo;claim your subscription&rdquo; does not appear once across 17,901 CyberGhost tickets. Add that line to the Apple flow, and add a purchase-channel field to the order record so this stops being an estimate. <strong style="color:var(--ink)">Cost:</strong> one macro plus one order field. <strong style="color:var(--ink)">Time:</strong> two to three weeks with engineering. <strong style="color:var(--ink)">Worth:</strong> &#36;656&ndash;&#36;2,624 a month across attribution and dedicated IP, and it closes two open items at once. <strong style="color:var(--ink)">Residual risk:</strong> Apple&rsquo;s own flow is outside our control; the claim instruction works regardless.</p>
+    </div>
+  </div>
+
+  <div class="p-8 md:p-11 rounded-2xl relative overflow-hidden mt-10"
+       style="background:linear-gradient(135deg,#0A0A0F,#101018);border:1px solid rgba(0,255,255,.2)">
+    <div style="position:absolute;top:-90px;right:-60px;width:280px;height:280px;border-radius:99px;background:var(--blue);opacity:.16;filter:blur(90px)"></div>
+    <p class="text-lg md:text-2xl font-bold leading-[1.55] text-center relative max-w-4xl mx-auto">
+      &ldquo;These two brands are not underperforming. They are <span class="grad">under-recorded</span>.
+      Just over half of CyberGhost&rsquo;s gap to target is a payment rail, not a pitch.
+      Private Internet Access sees <span class="grad">411 tickets a month</span> mentioning an upgrade, with nowhere to write one down.
+      Four fixes, none of them expensive, and the largest is <span class="grad">a single tag</span>.&rdquo;
+    </p>
+  </div>
+
+  <details class="fine">
+    <summary>Basis for every figure in this section &middot; as-of Jul 29, 2026</summary>
+    <div class="fine-body">
+      <strong>&#36;4,329&ndash;&#36;6,960 in ask 1</strong> is the PIA upgrade mid case alone (&#36;4,329) through upgrades plus bulk (&#36;4,329 + &#36;2,631 = &#36;6,960). Monthly, mid case, floor-biased.<br><br>
+      <strong>2.46 points in ask 3</strong> = 21.8 recovered sales &divide; 885 July sales tickets, where recovered sales = 70 payment-issue tickets pro-rated to 28 days (65.3) &times; (4 of 12) prospect share.<br><br>
+      <strong>&#36;656&ndash;&#36;2,624 in ask 4</strong> = Apple attribution (&#36;197 floor to &#36;2,165 ceiling) plus dedicated IP (&#36;459 flat, on a borrowed price).<br><br>
+      <strong>The claim-instruction gap.</strong> The phrase &ldquo;claim your subscription&rdquo; returned zero matches across all 17,901 CyberGhost tickets in the window. That is zero hits on one exact phrase &mdash; not proof no agent ever explained it in other words &mdash; but no equivalent instruction appeared in any thread read either. Agents route these customers to Apple Support instead. One thread shows a customer solving it alone using Restore: &ldquo;I just restored, and it worked now.&rdquo;<br><br>
+      <strong>Dates</strong> are Fridays. Jul 29 2026 is a Wednesday, so the sequence runs Aug 7, Aug 14 and Aug 21 &mdash; skipping Jul 31, which would leave only two days. They are proposals, not commitments made on anyone&rsquo;s behalf.<br><br>
+      <strong>Nothing here has been escalated.</strong> On the priced figure alone the payment fault meets the revenue-at-risk criteria for a watch item, not an escalation. Flagged and held for Phillip&rsquo;s decision rather than sent up. <span class="tag">[ESCALATION-THRESHOLD: TBD]</span><br><br>
+      <strong>Source of record.</strong> Zendesk ticket database, 30-day retention window, read Jul 29, 2026 at 07:33 UTC / 15:33 PHT. Revenue per sale from the May 2026 monthly review deck. Presale denominators from the July 29 reconciliation ledger. The data pipeline reported no sync timestamp at read time, so today&rsquo;s partial day is provisional.
+    </div>
+  </details>
+</section>
+
+<div class="text-center pt-10 pb-4 text-[.72rem]" style="color:var(--ink3)">
+  Phillip Tagarda &middot; Presales Enablement &middot; Kape Technologies<br>
+  Measured Jun 29 &ndash; Jul 29, 2026 &middot; 37,557 tickets &middot; every count from ticket data &middot; every price sourced, and named where borrowed
+</div>
+
+</main>
+
+<script>
+(function(){
+  'use strict';
+
+  var INK='#8A8A93', LINE='#18181B', BLUE='#4169E1', CYAN='#00FFFF',
+      EMERALD='#10B981', AMBER='#F59E0B';
+
+  Chart.defaults.color = INK;
+  Chart.defaults.font.family = "'Urbanist', sans-serif";
+  Chart.defaults.font.weight = '600';
+  Chart.defaults.scale.grid.color = LINE;
+  Chart.defaults.scale.grid.drawTicks = false;
+  Chart.defaults.scale.border = { display:false };
+
+  var TT = {
+    backgroundColor:'#141418', titleColor:'#F8FAFC', bodyColor:'#D4D4D8',
+    borderColor:'#2A2A31', borderWidth:1, padding:12, cornerRadius:8,
+    displayColors:false, titleFont:{size:13,weight:'800'}, bodyFont:{size:13,weight:'600'}
+  };
+
+  function safeChart(id, cfg){
+    var el = document.getElementById(id);
+    if(!el) return null;
+    var prev = Chart.getChart ? Chart.getChart(el) : null;
+    if(prev) prev.destroy();
+    return new Chart(el.getContext('2d'), cfg);
+  }
+  function money(n){ return '$' + Math.round(n).toLocaleString('en-US'); }
+
+  /* ═══ 1 · SEMICIRCLE GAUGE — measurement completeness ═══ */
+  var GAUGE_LANES = [3, 2, 2];
+  var GAUGE_NOTE = [
+    'Payment rail, Apple and bulk - priced off the May deck',
+    'Upgrades ($79, one ticket) and dedicated IP ($90, borrowed from PIA)',
+    'Antivirus: counted, no price. PIA dedicated IP: not countable at all'
+  ];
+  safeChart('gaugeChart', {
+    type:'doughnut',
+    data:{
+      labels:['Validated-month price','Single observation or borrowed','No usable figure yet'],
+      datasets:[{
+        data:[42.86, 28.57, 28.57],
+        backgroundColor:[CYAN, BLUE, '#1C1C21'],
+        borderColor:'#050505', borderWidth:3, hoverOffset:6
+      }]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      rotation:-90, circumference:180, cutout:'74%',
+      plugins:{
+        legend:{ display:false },
+        tooltip: Object.assign({}, TT, {
+          callbacks:{
+            label:function(c){
+              return c.label + ': ' + GAUGE_LANES[c.dataIndex] + ' of 7 leaks (' + c.parsed.toFixed(1) + '%)';
+            },
+            afterLabel:function(c){ return GAUGE_NOTE[c.dataIndex]; }
+          }
+        })
+      }
+    }
+  });
+
+  /* ═══ 2 · WATERFALL — how the monthly total assembles ═══ */
+  var WF_LABEL = [
+    ['PIA upgrades','no tag exists'],
+    ['PIA bulk','1 of 41 tagged'],
+    ['CG payment rail','70 categorised'],
+    ['CG Apple','attribution lost'],
+    ['CG dedicated IP','borrowed price'],
+    ['PRICED TOTAL','mid case'],
+    ['CEILING CASE','every lane high']
+  ];
+  var WF_SRC = [
+    '411 mentions x (2 of 15 sampled) x $79',
+    '40 unrecorded x $65.76, one seat each',
+    '70 tickets x (4 of 12 sampled) x $56.22',
+    '50 x (7 of 10 sampled) x 25% presale x $56.22',
+    '51 x (1 of 10 sampled) x $90 borrowed',
+    'Sum of the five rounded components',
+    'Every lane at the top of its range'
+  ];
+  var WF_DATA = [
+    [0,4329], [4329,6960], [6960,8272], [8272,8764], [8764,9223],
+    [0,9223], [0,16543]
+  ];
+  safeChart('waterfallChart', {
+    type:'bar',
+    data:{
+      labels: WF_LABEL,
+      datasets:[{
+        data: WF_DATA,
+        backgroundColor:[
+          'rgba(65,105,225,.85)','rgba(65,105,225,.70)','rgba(65,105,225,.55)',
+          'rgba(65,105,225,.42)','rgba(65,105,225,.32)',
+          CYAN,'rgba(0,255,255,.42)'
+        ],
+        borderRadius:5, borderSkipped:false, barPercentage:.72, categoryPercentage:.86
+      }]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      scales:{
+        x:{ grid:{display:false}, ticks:{autoSkip:false, maxRotation:0, font:{size:10,weight:'700'}} },
+        y:{ beginAtZero:true, grid:{color:LINE},
+            ticks:{ callback:function(v){ return '$' + (v/1000).toFixed(0) + 'K'; } } }
+      },
+      plugins:{
+        legend:{display:false},
+        tooltip: Object.assign({}, TT, {
+          callbacks:{
+            label:function(c){
+              var i = c.dataIndex, a = WF_DATA[i][0], b = WF_DATA[i][1];
+              if(i >= 5) return 'Total ' + money(b) + ' per month';
+              return '+ ' + money(b - a) + '  to  ' + money(b);
+            },
+            afterLabel:function(c){ return WF_SRC[c.dataIndex]; }
+          }
+        })
+      }
+    }
+  });
+
+  /* ═══ 3 · TREND LINE WITH TARGET BAND — CG conversion ═══ */
+  var CG_SERIES = [33.77, 32.26, null, null, 31.22];
+  var CG_N = ['428.5 of 1,269', '407.5 of 1,263', '', '', '138 of 442'];
+  var CG_NOTE = [
+    'Coherent: sales divided by volume equals the stated rate',
+    'Coherent',
+    'Withheld: a monthly-deck rate pasted onto Looker bars, so it was never sales / volume',
+    'Withheld: also a hybrid. CG June was issued three times with different values',
+    'Coherent again. The corruption was confined to May and June'
+  ];
+  safeChart('cgTrendChart', {
+    type:'line',
+    data:{
+      labels:['Mar','Apr','May','Jun','Jul'],
+      datasets:[
+        { label:'ceiling', data:[50,50,50,50,50], borderColor:'rgba(16,185,129,.35)',
+          borderWidth:1, borderDash:[3,4], pointRadius:0, fill:'+1',
+          backgroundColor:'rgba(16,185,129,.07)' },
+        { label:'40% target', data:[40,40,40,40,40], borderColor:EMERALD,
+          borderWidth:2, borderDash:[6,5], pointRadius:0, fill:false },
+        { label:'CyberGhost conversion, Looker basis', data:CG_SERIES,
+          borderColor:CYAN, borderWidth:3, tension:.35, fill:true,
+          backgroundColor:'rgba(0,255,255,.06)',
+          pointBackgroundColor:'#050505', pointBorderColor:CYAN,
+          pointBorderWidth:2, pointRadius:5, spanGaps:false }
+      ]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      scales:{
+        x:{ grid:{display:false} },
+        y:{ min:20, max:52, grid:{color:LINE},
+            ticks:{ callback:function(v){ return v + '%'; } } }
+      },
+      plugins:{
+        legend:{ display:true, position:'bottom',
+          labels:{ boxWidth:11, boxHeight:11, padding:14, font:{size:11,weight:'700'},
+            filter:function(item){ return item.text !== 'ceiling'; } } },
+        tooltip: Object.assign({}, TT, {
+          filter:function(c){ return c.datasetIndex === 2; },
+          callbacks:{
+            label:function(c){
+              var v = CG_SERIES[c.dataIndex];
+              if(v === null) return 'No publishable figure';
+              var n = CG_N[c.dataIndex];
+              return v.toFixed(2) + '%' + (n ? '  (' + n + ')' : '');
+            },
+            afterLabel:function(c){ return CG_NOTE[c.dataIndex]; }
+          }
+        })
+      }
+    }
+  });
+
+  /* ═══ scroll reveal ═══ */
+  var rv = document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin:'0px 0px -8% 0px', threshold:.06 });
+    rv.forEach(function(el){ io.observe(el); });
+  } else {
+    rv.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* ═══ nav highlight ═══ */
+  var links = document.querySelectorAll('nav a.nav-link');
+  if('IntersectionObserver' in window){
+    var io2 = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          links.forEach(function(a){
+            a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id);
+          });
+        }
+      });
+    }, { rootMargin:'-22% 0px -72% 0px' });
+    document.querySelectorAll('main section[id]').forEach(function(s){ io2.observe(s); });
+  }
+})();
+</script>
+
+</body>
+</html>
